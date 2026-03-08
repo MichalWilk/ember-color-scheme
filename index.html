@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember Color Scheme</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg-hard:#1a1918;--bg0:#242220;--bg1:#2e2c2a;--bg2:#3e3c3a;--bg3:#524f4d;--bg4:#6a6765;
+  --bg-statusline:#141312;--bg-selected:#362510;
+  --fg-dim:#9a9491;--fg:#e8e4dd;--fg-bright:#ffffff;
+  --red:#e85045;--green:#85b829;--yellow:#f0be38;--blue:#5296c8;--purple:#a87ac0;--cyan:#5eb8a8;--orange:#fe8019;
+  --s1:#242220;--lbl:#ffffff;--lbl-2:rgba(255,255,255,0.55);--lbl-3:rgba(255,255,255,0.32);--sep:rgba(255,255,255,0.08);--r:10px;
+}
+body { background:var(--bg-hard);font-family:-apple-system,'SF Pro Text','Helvetica Neue',sans-serif;color:var(--lbl);min-height:100vh;padding:0 0 96px;-webkit-font-smoothing:antialiased; }
+:focus-visible { outline:2px solid var(--orange);outline-offset:3px;border-radius:4px; }
+
+.hero { text-align:center;padding:80px 24px 56px;position:relative;overflow:hidden; }
+.hero::before { content:'';position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(254,128,25,0.08) 0%,transparent 65%);top:-260px;left:50%;transform:translateX(-50%);pointer-events:none; }
+.eyebrow { font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--lbl-3);margin-bottom:14px; }
+h1 { font-size:clamp(56px,12vw,108px);font-weight:800;letter-spacing:-0.04em;line-height:0.95;margin-bottom:16px; }
+h1 em { font-style:normal;background:linear-gradient(135deg,var(--orange) 0%,var(--yellow) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+.hero-desc { font-size:12px;color:var(--lbl-3);letter-spacing:.1em;text-transform:uppercase;font-weight:500;margin-bottom:10px; }
+.hero-sub { font-size:14px;color:var(--lbl-2);letter-spacing:-0.01em;margin-bottom:28px; }
+.copy-palette-btn { display:inline-flex;align-items:center;gap:8px;padding:9px 20px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;font-family:inherit;font-size:12px;font-weight:500;color:var(--lbl-2);cursor:pointer;transition:background .15s,color .15s,border-color .15s;letter-spacing:.01em; }
+.copy-palette-btn:hover { background:rgba(255,255,255,0.1);color:var(--lbl);border-color:rgba(255,255,255,0.18); }
+
+.container { max-width:940px;margin:0 auto;padding:0 24px; }
+.block { margin-bottom:48px; }
+.block-label { font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--lbl-2);padding-left:10px;border-left:2px solid var(--orange);margin-bottom:14px; }
+
+.bg-ramp { display:flex;border-radius:var(--r);overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.04); }
+.bg-swatch { flex:1;height:96px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;cursor:pointer;transition:flex .28s cubic-bezier(0.34,1.4,0.64,1);position:relative;overflow:hidden; }
+.bg-swatch:hover { flex:2.8; }
+.swatch-preview { position:absolute;top:10px;left:10px;right:10px;font-size:10px;line-height:1.5;color:rgba(255,255,255,0.5);opacity:0;transition:opacity .18s .06s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.bg-swatch:hover .swatch-preview { opacity:1; }
+.bg-swatch .sn { font-size:10px;font-weight:600;color:rgba(255,255,255,0.7);white-space:nowrap;overflow:hidden; }
+.bg-swatch .sh { font-size:9px;color:rgba(255,255,255,0.38);margin-top:2px;font-family:'SF Mono','Menlo',monospace; }
+
+.bg-special-wrap { margin-top:12px; }
+.bg-special-sublabel { font-size:10px;font-weight:500;color:var(--lbl-3);letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px; }
+.bg-special { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+.bg-special-card { border-radius:var(--r);overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.3);transition:box-shadow .2s; }
+.bg-special-card:hover { box-shadow:0 8px 24px rgba(0,0,0,0.5); }
+.bg-special-card .bg-swatch { height:72px;border-radius:0;flex:1; }
+.bg-special-card .bg-swatch:hover { flex:1; }
+.sp-usage { font-size:11px;color:var(--lbl-2);padding:8px 11px;border-top:1px solid rgba(255,255,255,0.05); }
+
+.fg-strip { display:grid;grid-template-columns:repeat(3,1fr);gap:10px; }
+.fg-card { background:var(--s1);border:1px solid var(--sep);border-radius:var(--r);padding:18px 20px;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;box-shadow:0 2px 8px rgba(0,0,0,0.3); }
+.fg-card:hover { transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,0.5); }
+.fg-bar { height:3px;border-radius:2px;margin-bottom:14px; }
+.fg-name { font-size:12px;font-weight:600;color:var(--lbl);margin-bottom:2px; }
+.fg-hex { font-size:11px;color:var(--lbl-2);margin-bottom:8px;font-family:'SF Mono','Menlo',monospace; }
+.fg-sample { font-size:13px;line-height:1.5;margin-bottom:10px; }
+.fg-meta { display:flex;align-items:center;gap:6px; }
+.fg-dot { width:7px;height:7px;border-radius:50%;flex-shrink:0; }
+.fg-role { font-size:11px;color:var(--lbl-3); }
+
+.glass-demo { position:relative;border-radius:var(--r);overflow:hidden;padding:28px 20px; }
+.glass-demo-bg { position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,80,69,0.35),rgba(254,128,25,0.35),rgba(240,190,56,0.25),rgba(133,184,41,0.25),rgba(82,150,200,0.3),rgba(168,122,192,0.3)); }
+.glass-demo-bg::before { content:'';position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(254,128,25,0.3);top:-40px;right:60px;filter:blur(40px); }
+.glass-demo-bg::after { content:'';position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(82,150,200,0.3);bottom:-20px;left:80px;filter:blur(30px); }
+.glass-strip { position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:12px; }
+.glass-card { border-radius:8px;border:1px solid rgba(255,255,255,0.12);padding:16px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 16px rgba(0,0,0,0.2); }
+.glass-card:hover { transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.3); }
+.glass-name { font-size:12px;font-weight:600;color:var(--lbl);margin-bottom:6px; }
+.glass-value { font-size:10px;color:rgba(255,255,255,0.7);font-family:'SF Mono','Menlo',monospace;margin-bottom:2px; }
+.glass-blur { font-size:10px;color:rgba(255,255,255,0.5);font-family:'SF Mono','Menlo',monospace;margin-bottom:8px; }
+.glass-role { font-size:11px;color:rgba(255,255,255,0.55); }
+
+.accent-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:10px; }
+.color-card { background:var(--s1);border:1px solid var(--sep);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .2s cubic-bezier(0.34,1.4,0.64,1),box-shadow .2s;box-shadow:0 2px 8px rgba(0,0,0,0.3); }
+.color-card:hover { transform:scale(1.04) translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,0.5); }
+.chip { height:72px; }
+.card-body { padding:10px 12px 13px; }
+.card-name { font-size:12px;font-weight:600;color:var(--lbl);margin-bottom:2px; }
+.card-hex { font-size:11px;color:var(--lbl-2);margin-bottom:3px;font-family:'SF Mono','Menlo',monospace; }
+.card-role { font-size:11px;color:var(--lbl-3); }
+
+.orange-card { background:linear-gradient(135deg,rgba(254,128,25,0.1),rgba(254,128,25,0.03));border:1px solid rgba(254,128,25,0.22);border-radius:var(--r);padding:24px 28px;display:flex;align-items:center;gap:20px;cursor:pointer;transition:box-shadow .25s;box-shadow:0 0 28px rgba(254,128,25,0.07),0 6px 24px rgba(0,0,0,0.4); }
+.orange-card:hover { box-shadow:0 0 48px rgba(254,128,25,0.14),0 12px 40px rgba(0,0,0,0.5); }
+.orange-orb { width:56px;height:56px;border-radius:50%;flex-shrink:0;background:var(--orange);box-shadow:0 0 28px rgba(254,128,25,0.5),0 0 56px rgba(254,128,25,0.15); }
+.orange-card .card-body { padding:0; }
+.orange-card .card-label { font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--orange);margin-bottom:3px; }
+.orange-card .card-name { font-size:20px;font-weight:700;color:var(--orange);letter-spacing:-.02em;margin-bottom:2px; }
+.orange-card .card-hex { font-size:12px;color:var(--lbl-2);margin-bottom:4px; }
+.orange-card .card-role { font-size:12px;color:var(--lbl-2); }
+
+.preview-wrap { background:var(--bg0);border:1px solid var(--sep);border-radius:var(--r);overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.4); }
+.preview-titlebar { background:var(--bg-statusline);padding:10px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,0.05); }
+.titlebar-dots { display:flex;gap:5px; }
+.titlebar-dots span { width:11px;height:11px;border-radius:50%;display:block; }
+.titlebar-filename { font-size:11px;color:var(--lbl-3);font-family:'SF Mono','Menlo',monospace;margin-left:6px; }
+.preview-body { display:grid;grid-template-columns:44px 1fr;font-family:'SF Mono','Menlo',monospace;font-size:13px;line-height:1.75; }
+.line-nums { background:var(--bg1);padding:16px 0;text-align:right;color:var(--bg4);font-size:12px;user-select:none;border-right:1px solid rgba(255,255,255,0.04); }
+.line-nums span { display:block;padding:0 10px; }
+.code-area { padding:16px 20px;overflow-x:auto; }
+.ln { display:block; }
+.ln.sel { background:var(--bg-selected);margin:0 -20px;padding:0 20px; }
+.ln.err { background:rgba(232,80,69,0.1);margin:0 -20px;padding:0 20px; }
+.kw  { color:var(--orange); }
+.fn  { color:var(--yellow); }
+.st  { color:var(--green); }
+.nu  { color:var(--purple); }
+.cm  { color:var(--bg4);font-style:italic; }
+.tp  { color:var(--blue); }
+.di  { color:var(--fg-dim); }
+.er  { color:var(--red);text-decoration:underline wavy var(--red); }
+
+.footer { text-align:center;padding-top:64px;font-size:11px;color:var(--lbl-3);letter-spacing:.04em; }
+.toast { position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(10px);background:rgba(36,34,32,0.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--lbl);border:1px solid var(--sep);font-size:12px;font-weight:500;padding:9px 18px;border-radius:9px;opacity:0;pointer-events:none;transition:all .25s cubic-bezier(0.34,1.56,0.64,1);z-index:999;box-shadow:0 8px 24px rgba(0,0,0,0.5);font-family:'SF Mono','Menlo',monospace; }
+.toast.show { opacity:1;transform:translateX(-50%) translateY(0); }
+
+@media (max-width:700px) {
+  .fg-strip { grid-template-columns:1fr; }
+  .accent-grid { grid-template-columns:repeat(2,1fr); }
+  .glass-strip { grid-template-columns:1fr; }
+  .bg-special { grid-template-columns:1fr; }
+  .preview-body { font-size:11px; }
+}
+@media (max-width:480px) {
+  .hero { padding:56px 16px 40px; }
+  .container { padding:0 14px; }
+  .accent-grid { grid-template-columns:1fr; }
+  .glass-strip { grid-template-columns:1fr; }
+  .bg-ramp { flex-wrap:wrap; }
+  .bg-swatch { min-width:80px; }
+  .preview-body { font-size:10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">color scheme</div>
+  <h1><em>Ember</em></h1>
+  <p class="hero-desc">warm dark &middot; editor-first &middot; 18 tokens</p>
+  <p class="hero-sub">Gruvbox inspired &middot; click to copy HEX &middot; ctrl+click for RGBA</p>
+  <button class="copy-palette-btn" onclick="copyPalette(event)">
+    <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M4 3V2.5A1.5 1.5 0 0 1 5.5 1h5A1.5 1.5 0 0 1 12 2.5v5A1.5 1.5 0 0 1 10.5 9H10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    Copy full palette
+  </button>
+</div>
+
+<div class="container">
+
+  <div class="block">
+    <div class="block-label">Backgrounds</div>
+    <div class="bg-ramp" id="bgRamp"></div>
+    <div class="bg-special-wrap">
+      <div class="bg-special-sublabel">Special surfaces</div>
+      <div class="bg-special" id="bgSpecial"></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-label">Foreground</div>
+    <div class="fg-strip" id="fgStrip"></div>
+  </div>
+
+  <div class="block">
+    <div class="block-label">Accents</div>
+    <div class="accent-grid" id="accentGrid"></div>
+  </div>
+
+  <div class="block">
+    <div class="block-label">Primary Accent</div>
+    <div class="orange-card" onclick="copyHex('#fe8019',event)" tabindex="0" role="button" aria-label="Copy orange #fe8019">
+      <div class="orange-orb"></div>
+      <div class="card-body">
+        <div class="card-label">Primary Accent</div>
+        <div class="card-name">orange</div>
+        <div class="card-hex">#fe8019</div>
+        <div class="card-role">Warm amber, the defining accent</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-label">Glass surfaces</div>
+    <div class="glass-demo">
+      <div class="glass-demo-bg"></div>
+      <div class="glass-strip" id="glassStrip"></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-label">Code editor preview</div>
+    <div class="preview-wrap">
+      <div class="preview-titlebar">
+        <div class="titlebar-dots">
+          <span style="background:#e85045"></span>
+          <span style="background:#f0be38"></span>
+          <span style="background:#85b829"></span>
+        </div>
+        <div class="titlebar-filename">main.rs</div>
+      </div>
+      <div class="preview-body">
+        <div class="line-nums" id="lineNums"></div>
+        <div class="code-area" id="codeArea"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Ember &middot; Gruvbox inspired &middot; Micha&#322; Wilk</div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+const COLORS=[
+  {name:'bg_hard',     hex:'#1a1918',group:'bg', role:'base background', preview:'deepest layer, window chrome'},
+  {name:'bg0',         hex:'#242220',group:'bg', role:'elevated surfaces',preview:'panels, sidebars'},
+  {name:'bg1',         hex:'#2e2c2a',group:'bg', role:'UI surfaces',      preview:'cards, inputs'},
+  {name:'bg2',         hex:'#3e3c3a',group:'bg', role:'borders',          preview:'dividers, outlines'},
+  {name:'bg3',         hex:'#524f4d',group:'bg', role:'inactive',         preview:'inactive tabs, placeholders'},
+  {name:'bg4',         hex:'#6a6765',group:'bg', role:'disabled',         preview:'disabled text, line numbers'},
+  {name:'bg_statusline',hex:'#141312',group:'bg',role:'statusline',        preview:'editor statusbar, bottom bar'},
+  {name:'bg_selected', hex:'#362510',group:'bg', role:'selection',         preview:'selected line, active list item'},
+  {name:'fg_dim',      hex:'#9a9491',group:'fg', role:'muted text'},
+  {name:'fg',          hex:'#e8e4dd',group:'fg', role:'primary text'},
+  {name:'fg_bright',   hex:'#ffffff',group:'fg', role:'emphasized'},
+  {name:'red',         hex:'#e85045',group:'acc',role:'errors'},
+  {name:'green',       hex:'#85b829',group:'acc',role:'success'},
+  {name:'yellow',      hex:'#f0be38',group:'acc',role:'warnings'},
+  {name:'blue',        hex:'#5296c8',group:'acc',role:'info'},
+  {name:'purple',      hex:'#a87ac0',group:'acc',role:'git branches'},
+  {name:'cyan',        hex:'#5eb8a8',group:'acc',role:'secondary'},
+  {name:'orange',      hex:'#fe8019',group:'acc',role:'primary accent'},
+];
+
+function hexToRgba(h){const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);return`rgba(${r}, ${g}, ${b}, 1)`;}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),1800);}
+function copyHex(hex,e){if(e)e.stopPropagation();const v=(e&&(e.ctrlKey||e.metaKey))?hexToRgba(hex):hex;navigator.clipboard.writeText(v).catch(()=>{});showToast(v+'  copied');}
+function copyPalette(e){const u=e&&(e.ctrlKey||e.metaKey);const colors=COLORS.map(c=>`${c.name.padEnd(16)}${u?hexToRgba(c.hex):c.hex}`).join('\n');const glass=GLASS.map(g=>`${'glass_'+g.name}`.padEnd(16)+`${glassRgba(g)}  blur(${g.blur}px)`).join('\n');const o=colors+'\n\n'+glass;navigator.clipboard.writeText(o).catch(()=>{});showToast('full palette copied');}
+
+const GLASS=[
+  {name:'thick',   base:'bg0', hex:'#242220', opacity:0.82, blur:20, role:'Terminal background, editor panels'},
+  {name:'regular', base:'bg0', hex:'#242220', opacity:0.64, blur:20, role:'Floating windows, scratchpads'},
+  {name:'thin',    base:'bg0', hex:'#242220', opacity:0.45, blur:20, role:'Notifications, status overlays'},
+];
+function glassRgba(g){const r=parseInt(g.hex.slice(1,3),16),gr=parseInt(g.hex.slice(3,5),16),b=parseInt(g.hex.slice(5,7),16);return`rgba(${r}, ${gr}, ${b}, ${g.opacity})`;}
+function copyGlass(g,e){
+  if(e)e.stopPropagation();
+  const rgba=glassRgba(g);
+  const css=`background: ${rgba};\nbackdrop-filter: blur(${g.blur}px);\n-webkit-backdrop-filter: blur(${g.blur}px);\nborder: 1px solid rgba(255, 255, 255, 0.1);`;
+  navigator.clipboard.writeText(css).catch(()=>{});
+  showToast('glass CSS copied');
+}
+document.getElementById('glassStrip').innerHTML=GLASS.map((g,i)=>`
+  <div class="glass-card" style="background:${glassRgba(g)}" onclick="copyGlass(GLASS[${i}],event)" tabindex="0" role="button" aria-label="Copy ${g.name} glass CSS">
+    <div class="glass-name">${g.name}</div>
+    <div class="glass-value">${g.base} ${g.hex} @ ${Math.round(g.opacity*100)}%</div>
+    <div class="glass-blur">blur ${g.blur}px</div>
+    <div class="glass-role">${g.role}</div>
+  </div>`).join('');
+
+const bgR=COLORS.filter(c=>c.group==='bg'&&!['bg_statusline','bg_selected'].includes(c.name));
+document.getElementById('bgRamp').innerHTML=bgR.map(c=>`
+  <div class="bg-swatch" style="background:${c.hex}" onclick="copyHex('${c.hex}',event)" tabindex="0" role="button" aria-label="Copy ${c.name} ${c.hex}">
+    <div class="swatch-preview">${c.preview}</div>
+    <div class="sn">${c.name}</div>
+    <div class="sh">${c.hex}</div>
+  </div>`).join('');
+
+const bgS=COLORS.filter(c=>['bg_statusline','bg_selected'].includes(c.name));
+document.getElementById('bgSpecial').innerHTML=bgS.map(c=>`
+  <div class="bg-special-card" onclick="copyHex('${c.hex}',event)" tabindex="0" role="button" aria-label="Copy ${c.name} ${c.hex}">
+    <div class="bg-swatch" style="background:${c.hex}">
+      <div class="sn">${c.name}</div>
+      <div class="sh">${c.hex}</div>
+    </div>
+    <div class="sp-usage" style="background:${c.hex}">${c.preview}</div>
+  </div>`).join('');
+
+document.getElementById('fgStrip').innerHTML=COLORS.filter(c=>c.group==='fg').map(c=>{
+  const iW=c.hex==='#ffffff';
+  const ds=iW?'background:#ffffff;box-shadow:0 0 0 1px rgba(255,255,255,0.18)':`background:${c.hex}`;
+  return`<div class="fg-card" onclick="copyHex('${c.hex}',event)" tabindex="0" role="button" aria-label="Copy ${c.name} ${c.hex}">
+    <div class="fg-bar" style="background:${c.hex}"></div>
+    <div class="fg-name">${c.name}</div>
+    <div class="fg-hex">${c.hex}</div>
+    <div class="fg-sample" style="color:${c.hex}">The quick brown fox jumps.</div>
+    <div class="fg-meta"><span class="fg-dot" style="${ds}"></span><span class="fg-role">${c.role}</span></div>
+  </div>`;
+}).join('');
+
+function colorCard(c){
+  return`<div class="color-card" onclick="copyHex('${c.hex}',event)" tabindex="0" role="button" aria-label="Copy ${c.name} ${c.hex}">
+    <div class="chip" style="background:${c.hex}"></div>
+    <div class="card-body">
+      <div class="card-name">${c.name}</div>
+      <div class="card-hex">${c.hex}</div>
+      <div class="card-role">${c.role}</div>
+    </div>
+  </div>`;
+}
+const accents=COLORS.filter(c=>c.group==='acc'&&c.name!=='orange');
+document.getElementById('accentGrid').innerHTML=accents.map(colorCard).join('');
+
+const lines=[
+  {t:`<span class="cm">// Ember warm dark theme preview</span>`},
+  {t:`<span class="kw">use </span><span class="tp">std</span><span class="di">::</span><span class="tp">collections</span><span class="di">::</span><span class="fn">HashMap</span><span class="di">;</span>`},
+  {t:``},
+  {t:`<span class="kw">fn </span><span class="fn">greet</span><span class="di">(</span><span class="tp">name</span><span class="di">: &amp;</span><span class="tp">str</span><span class="di">) -&gt; </span><span class="tp">String</span><span class="di"> {</span>`,sel:true},
+  {t:`    <span class="fn">format!</span><span class="di">(</span><span class="st">"Hello, {}!"</span><span class="di">, </span><span class="tp">name</span><span class="di">)</span>`},
+  {t:`<span class="di">}</span>`},
+  {t:``},
+  {t:`<span class="kw">fn </span><span class="fn">main</span><span class="di">() {</span>`},
+  {t:`    <span class="kw">let mut </span><span class="tp">map</span><span class="di"> = </span><span class="fn">HashMap</span><span class="di">::</span><span class="fn">new</span><span class="di">();</span>`},
+  {t:`    <span class="tp">map</span><span class="di">.</span><span class="fn">insert</span><span class="di">(</span><span class="st">"visits"</span><span class="di">, </span><span class="nu">42</span><span class="di">);</span>`},
+  {t:`    <span class="kw">let </span><span class="er">unused</span><span class="di"> = </span><span class="st">"warning"</span><span class="di">;</span>  <span class="cm">// unused variable</span>`,err:true},
+  {t:`    <span class="fn">println!</span><span class="di">(</span><span class="st">"{} ({})"</span><span class="di">, </span><span class="fn">greet</span><span class="di">(</span><span class="st">"world"</span><span class="di">), </span><span class="tp">map</span><span class="di">[</span><span class="st">"visits"</span><span class="di">]);</span>`},
+  {t:`<span class="di">}</span>`},
+];
+document.getElementById('lineNums').innerHTML=lines.map((_,i)=>`<span>${i+1}</span>`).join('');
+document.getElementById('codeArea').innerHTML=lines.map(l=>`<span class="ln${l.sel?' sel':''}${l.err?' err':''}">${l.t||'&nbsp;'}</span>`).join('');
+
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&document.activeElement){
+    const el=document.activeElement;
+    if(el.hasAttribute('onclick')||el.getAttribute('role')==='button'){
+      e.preventDefault();
+      el.click();
+    }
+  }
+});
+</script>
+</body>
+</html>
